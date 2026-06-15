@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Agencia de Turismo</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="login-container">
+<div class="login-card">
+    <h2>📝 Crear cuenta</h2>
+    <div id="registerError" class="alert-danger" style="display:none;"></div>
+    <form id="registerForm">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="email" placeholder="Correo electrónico" required>
+        <input type="text" id="telefono" placeholder="Teléfono">
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <button type="submit">REGISTRARSE</button>
+    </form>
+    <div class="extra-links">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></div>
+</div>
+<script src="js/app.js"></script>
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value;
+        const email = document.getElementById('email').value;
+        const telefono = document.getElementById('telefono').value;
+        const password = document.getElementById('password').value;
+        const usuarios = JSON.parse(localStorage.getItem('usuarios'));
+        if (usuarios.find(u => u.email === email)) {
+            document.getElementById('registerError').innerText = 'El email ya está registrado.';
+            document.getElementById('registerError').style.display = 'block';
+            return;
+        }
+        const newId = usuarios.length ? Math.max(...usuarios.map(u => u.id)) + 1 : 2;
+        const nuevoUsuario = { id: newId, nombre, email, telefono, password, reservas: [] };
+        usuarios.push(nuevoUsuario);
+        localStorage.setItem('usuarios', JSON.stringify(usuarios));
+        sessionStorage.setItem('usuario_logueado', JSON.stringify(nuevoUsuario));
+        window.location.href = 'dashboard.html';
+    });
+</script>
+</body>
+</html>

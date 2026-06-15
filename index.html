@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agencia de Turismo | Viajes y Aventuras</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container-nav">
+        <div class="logo"><h2>✈️ TurismoAventura</h2></div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Destination ▼</a>
+                <ul class="dropdown-menu"></ul>
+            </li>
+            <li><a href="#tours">Tours</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contacto">Contacts</a></li>
+            <li><a href="login.html" class="btn-login">Iniciar Sesión</a></li>
+        </ul>
+        <div class="hamburger">☰</div>
+    </div>
+</nav>
+
+<section class="hero swiper" id="heroSlider">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide hero-slide" style="background-image: url('https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+            <div class="hero-content"><h1>Descubre el Mundo</h1><p>Los mejores destinos al mejor precio</p><a href="login.html" class="btn-hero">Reserva Ahora</a></div>
+        </div>
+        <div class="swiper-slide hero-slide" style="background-image: url('https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+            <div class="hero-content"><h1>Aventura sin Límites</h1><p>Playas, montañas y ciudades increíbles</p><a href="login.html" class="btn-hero">Ver Paquetes</a></div>
+        </div>
+        <div class="swiper-slide hero-slide" style="background-image: url('https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+            <div class="hero-content"><h1>Cultura y Tradición</h1><p>Vive experiencias únicas</p><a href="login.html" class="btn-hero">Más Info</a></div>
+        </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+</section>
+
+<section class="destinos" id="destinos">
+    <div class="container">
+        <h2 class="section-title">🌎 Destinos Destacados</h2>
+        <div class="destinos-grid"></div>
+    </div>
+</section>
+
+<section class="tours" id="tours">
+    <div class="container">
+        <h2 class="section-title" id="tituloPaquetes">🏷️ Tours Disponibles</h2>
+        <div id="paquetesContainer" class="paquetes-grid">
+            <div class="spinner">Cargando paquetes...</div>
+        </div>
+    </div>
+</section>
+
+<section class="news" id="news">
+    <div class="container">
+        <h2 class="section-title">📰 Últimas Noticias</h2>
+        <div class="news-grid"></div>
+    </div>
+</section>
+
+<section class="contacto" id="contacto">
+    <div class="container">
+        <div class="contacto-wrapper">
+            <div class="contacto-info">
+                <h2>📞 Contáctanos</h2>
+                <p><strong>Dirección:</strong> Av. Principal 123, Lima - Perú</p>
+                <p><strong>Teléfono:</strong> +51 987 654 321</p>
+                <p><strong>Email:</strong> info@turismoaventura.com</p>
+                <p><strong>Horario:</strong> Lun - Vie 9am a 6pm</p>
+            </div>
+            <div class="contacto-form">
+                <form id="contactForm">
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Mensaje" rows="4"></textarea>
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 TurismoAventura - Todos los derechos reservados.</p>
+        <div class="social"><a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a></div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

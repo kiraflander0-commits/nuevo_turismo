@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel - Agencia de Turismo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<section class="hero swiper" id="heroSlider">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide hero-slide" style="background-image: url('https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress');">
+            <div class="hero-content"><h1>Descubre el Mundo</h1><p>Experiencias únicas</p><a href="#paquetes" class="btn-hero">Ver Paquetes</a></div>
+        </div>
+        <div class="swiper-slide hero-slide" style="background-image: url('https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress');">
+            <div class="hero-content"><h1>Aventura sin Límites</h1><p>Los mejores destinos</p><a href="#paquetes" class="btn-hero">Reserva Ahora</a></div>
+        </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+</section>
+
+<section class="experiencias">
+    <div class="container">
+        <h2 class="section-title">Experiencias Únicas</h2>
+        <div class="experiencias-grid">
+            <div class="experiencia-card"><img src="https://images.pexels.com/photos/2387873/pexels-photo-2387873.jpeg?auto=compress" alt="Aventura"><h3>Aventura</h3><p>Deportes extremos</p></div>
+            <div class="experiencia-card"><img src="https://images.pexels.com/photos/1619317/pexels-photo-1619317.jpeg?auto=compress" alt="Cultural"><h3>Cultural</h3><p>Historia y arte</p></div>
+            <div class="experiencia-card"><img src="https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress" alt="Relax"><h3>Relax</h3><p>Playas paradisíacas</p></div>
+        </div>
+    </div>
+</section>
+
+<header>
+    <h1>✈️ Agencia de Turismo</h1>
+    <p id="clienteNombre">Bienvenido</p>
+    <button onclick="logout()" class="logout-btn">Cerrar sesión</button>
+</header>
+
+<div class="container">
+    <div class="card" id="paquetes">
+        <h2 id="tituloPaquetes">🌍 Paquetes turísticos</h2>
+        <div id="paquetesContainer" class="paquetes-grid"></div>
+    </div>
+    <div class="card">
+        <h2>📋 Mis reservas</h2>
+        <div class="table-responsive">
+            <table>
+                <thead><tr><th>Paquete</th><th>Destino</th><th>Fecha viaje</th><th>Personas</th><th>Costo total</th><th>Estado</th></tr></thead>
+                <tbody id="reservasTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="testimonios">
+    <div class="container">
+        <h2 class="section-title">Lo Que Dicen Nuestros Viajeros</h2>
+        <div class="testimonios-grid" id="testimoniosGrid"></div>
+    </div>
+</div>
+
+<div class="newsletter">
+    <div class="container">
+        <h2>Suscríbete a Nuestro Newsletter</h2>
+        <p>Recibe ofertas exclusivas</p>
+        <form id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Tu correo electrónico" required>
+            <button type="submit">Suscribirse</button>
+        </form>
+        <div id="newsletterMsg"></div>
+    </div>
+</div>
+
+<a href="https://wa.me/51987654321" class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<div id="modalReserva" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Reservar paquete</h3>
+        <form id="formReservaModal">
+            <input type="hidden" id="paquete_id">
+            <div class="form-group">
+                <label>Paquete:</label>
+                <input type="text" id="paquete_nombre" readonly>
+            </div>
+            <div class="form-group">
+                <label>Fecha de viaje:</label>
+                <input type="date" id="fecha_viaje" required>
+            </div>
+            <div class="form-group">
+                <label>Número de personas:</label>
+                <input type="number" id="num_personas_modal" value="1" min="1" required>
+            </div>
+            <div class="form-group">
+                <label>Método de pago:</label>
+                <select id="tipo_pago">
+                    <option>Efectivo</option><option>Yape</option><option>Plin</option><option>Transferencia</option>
+                </select>
+            </div>
+            <div id="resumenModal"></div>
+            <button type="submit">Confirmar reserva</button>
+        </form>
+    </div>
+</div>
+
+<div class="nav-tabs">
+    <a href="dashboard.html" class="nav-item active">🏠<br>Inicio</a>
+    <a href="admin.html" class="nav-item">⚙️<br>Admin</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    // Cargar testimonios
+    const testimonios = JSON.parse(localStorage.getItem('testimonios'));
+    document.getElementById('testimoniosGrid').innerHTML = testimonios.map(t => `
+        <div class="testimonio-card">
+            <img src="${t.imagen}" alt="${t.nombre}">
+            <p>"${t.testimonio}"</p>
+            <div class="nombre">${t.nombre}</div>
+        </div>
+    `).join('');
+    // Newsletter
+    const newsletterForm = document.getElementById('newsletterForm');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            let suscriptores = JSON.parse(localStorage.getItem('suscriptores') || '[]');
+            if (!suscriptores.includes(email)) {
+                suscriptores.push(email);
+                localStorage.setItem('suscriptores', JSON.stringify(suscriptores));
+                document.getElementById('newsletterMsg').innerHTML = '<div class="alert-success">¡Suscripción exitosa!</div>';
+                newsletterForm.reset();
+                setTimeout(() => document.getElementById('newsletterMsg').innerHTML = '', 3000);
+            } else {
+                document.getElementById('newsletterMsg').innerHTML = '<div class="alert-danger">Ya estás suscrito</div>';
+            }
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión - Agencia de Turismo</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="login-container">
+<div class="login-card">
+    <h2>✈️ Bienvenido</h2>
+    <div class="welcome">AGENCIA DE TURISMO</div>
+    <div id="loginError" class="alert-danger" style="display:none;"></div>
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Correo electrónico" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <button type="submit">INICIAR SESIÓN</button>
+    </form>
+    <div class="extra-links">
+        ¿No tienes cuenta? <a href="register.html">Regístrate aquí</a><br>
+        <a href="admin.html">Acceso administrador</a>
+    </div>
+</div>
+<script src="js/app.js"></script>
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const usuarios = JSON.parse(localStorage.getItem('usuarios'));
+        const usuario = usuarios.find(u => u.email === email && u.password === password);
+        if (usuario) {
+            sessionStorage.setItem('usuario_logueado', JSON.stringify(usuario));
+            window.location.href = 'dashboard.html';
+        } else {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.innerText = 'Email o contraseña incorrectos.';
+            errorDiv.style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>
